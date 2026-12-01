@@ -34,6 +34,7 @@ ALL_DATASETS = [
     "iq_brain_size",
     "lead",
     "myocardial_infarction",
+    "netsim_sim1",
     "pima_diabetes",
     "pittsburgh_bridges",
     "population_threshold_rdd_italy",
@@ -95,6 +96,14 @@ def test_load_dataset():
 
         if dataset.tags["has_missing_data"]:
             assert dataset.data.isna().any().any()
+
+
+def test_load_netsim_ground_truth():
+    from pgmpy.datasets.netsim import NetSimSim1
+
+    ground_truth = NetSimSim1.load_ground_truth()
+    assert isinstance(ground_truth, DAG)
+    assert set(ground_truth.nodes()) == {f"node_{i}" for i in range(1, 6)}
 
 
 def test_load_covariance_dataset():
